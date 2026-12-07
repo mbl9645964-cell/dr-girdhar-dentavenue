@@ -41,7 +41,7 @@ NAV = [
 BLOG_POSTS = [
     {
         "slug": "signs-you-need-a-root-canal",
-        "img": "treatment.jpg",
+        "img": "blog-root-canal.jpg",
         "kicker": "Endodontics",
         "title": "How to tell if you need a root canal",
         "excerpt": "Tooth pain doesn't always mean a root canal — but a few specific signs are worth getting checked promptly.",
@@ -58,7 +58,7 @@ BLOG_POSTS = [
     },
     {
         "slug": "aligners-vs-braces",
-        "img": "invisalign-sign.jpg",
+        "img": "blog-aligners-braces.jpg",
         "kicker": "Orthodontics",
         "title": "Clear aligners vs. traditional braces: what's right for you?",
         "excerpt": "Both can straighten teeth effectively — the right choice depends on the case, not just preference.",
