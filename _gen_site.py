@@ -24,6 +24,11 @@ WA_BOOK = wa("Hello Dr. Girdhar's DentAvenue, I would like to book an appointmen
 WA_CHAT = wa("Hello Dr. Girdhar's DentAvenue, how can I help you?")
 EMAIL = "dentavenuefaridabad@gmail.com"
 CITY = "Faridabad, Haryana"
+ADDR_LINE1 = "Shop No. 38, Market, Sector 21D"
+ADDR_LINE2 = "Faridabad, Haryana 121012"
+ADDR_FULL = f"{ADDR_LINE1}, {ADDR_LINE2}"
+import urllib.parse as _up
+MAPS_URL = "https://www.google.com/maps/search/?api=1&query=" + _up.quote("Dr. Girdhar's DentAvenue, " + ADDR_FULL)
 HOURS_1 = "Mon–Sat · 5:00 pm – 9:00 pm"
 HOURS_2 = "Sunday · 10:00 am – 2:00 pm / by appointment"
 
@@ -203,7 +208,7 @@ def page(title, description, body, active="", extra_head=""):
 <li><a href="treatments.html#root-canal">Root Canal Therapy</a></li><li><a href="treatments.html#aligners">Aligners &amp; Orthodontics</a></li>
 <li><a href="treatments.html#implants">Dental Implants</a></li><li><a href="treatments.html#cosmetic">Cosmetic Dentistry</a></li></ul></div>
 <div class="footer-col"><h5>Visit</h5><ul>
-<li>{CITY}</li><li><a href="{PHONE_TEL}">{PHONE_DISPLAY}</a></li>
+<li>{ADDR_LINE1},<br>{ADDR_LINE2}</li><li><a href="{PHONE_TEL}">{PHONE_DISPLAY}</a></li>
 <li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li>{HOURS_1}</li><li>{HOURS_2}</li></ul></div>
 </div>
 <div class="wrap footer-bottom">
@@ -263,7 +268,7 @@ def build_index():
 </div>
 <dl class="hero__ticket">
 <div><dt>Hours</dt><dd>{HOURS_1}<br>{HOURS_2}</dd></div>
-<div><dt>Location</dt><dd>{CITY}</dd></div>
+<div><dt>Location</dt><dd>Sector 21D, Faridabad</dd></div>
 </dl>
 </div>
 <div class="hero__side has-img is-slideshow" data-reveal data-slideshow>
@@ -611,7 +616,7 @@ def build_clinic():
 </div></section>'''
 
     access = f'''<section class="section bg-ink"><div class="wrap split">
-<div data-reveal><span class="eyebrow eyebrow--light">Getting here</span><h2 class="display-2" style="color:var(--cream)">Easy to find, easy to reach.</h2><p class="mut" style="margin-top:1.2rem">Dr. Girdhar's DentAvenue, {CITY}.</p><a class="text-link text-link--light" style="margin-top:1.4rem" href="contact.html">Full address &amp; directions{I_ARROW}</a></div>
+<div data-reveal><span class="eyebrow eyebrow--light">Getting here</span><h2 class="display-2" style="color:var(--cream)">Easy to find, easy to reach.</h2><p class="mut" style="margin-top:1.2rem">Dr. Girdhar's DentAvenue, {ADDR_FULL}.</p><a class="text-link text-link--light" style="margin-top:1.4rem" href="contact.html">Full address &amp; directions{I_ARROW}</a></div>
 <div class="split__media" data-reveal><figure class="frame frame--tall"><img src="{IMG}exterior.jpg" alt="Dr. Girdhar's DentAvenue entrance"></figure></div>
 </div></section>'''
 
@@ -632,7 +637,7 @@ def build_contact():
 
     grid = f'''<section class="section bg-card"><div class="wrap contact-grid">
 <div data-reveal>
-<div class="contact-card"><h3>{I_PIN}Visit</h3><p>Dr. Girdhar's DentAvenue<br>{CITY}</p></div>
+<div class="contact-card"><h3>{I_PIN}Visit</h3><p>Dr. Girdhar's DentAvenue<br>{ADDR_LINE1}<br>{ADDR_LINE2}</p><a class="text-link" href="{MAPS_URL}" target="_blank" rel="noopener">Get directions{I_ARROW}</a></div>
 <div class="contact-card"><h3>{I_CLOCK}Hours</h3><p>{HOURS_1}<br>{HOURS_2}</p></div>
 <div class="contact-card"><h3>{I_PHONE}Contact</h3><p><a href="{PHONE_TEL}">{PHONE_DISPLAY}</a><br><a href="mailto:{EMAIL}">{EMAIL}</a></p><a class="text-link" href="{WA_BOOK}" target="_blank" rel="noopener">WhatsApp us{I_ARROW}</a></div>
 </div>
