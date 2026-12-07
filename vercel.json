@@ -1,0 +1,11 @@
+{
+  "cleanUrls": false,
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": "www.dentavenuefaridabad.in" }],
+      "destination": "https://dentavenuefaridabad.in/$1",
+      "permanent": true
+    }
+  ]
+}
